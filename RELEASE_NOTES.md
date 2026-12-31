@@ -5,8 +5,8 @@ The per-device zip list is added automatically. A release refuses to run while "
 -->
 ## 繁體中文
 
-- 平板 liuqin：開機完成後無條件重啟一次音訊服務，不再依賴檢查覆蓋是否掛載、行程是否用了舊檔案，讓多取樣率埠保證進系統。手機 NX809J 行為不變。
+- TODO：本版變更。
 
 ## English
 
-- Xiaomi Pad 6 Pro (liuqin): restart audioserver unconditionally once boot completes, instead of relying on the overlay-mounted / stale-inode checks, so the per-rate ports always load. NX809J behavior is unchanged.
+- TODO: changes in this release.
