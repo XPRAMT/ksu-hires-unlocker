@@ -15,6 +15,13 @@ log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
 : > "$LOG"
 [ -f "$MODDIR/skip_mount" ] && { log "skip_mount set: nothing to do"; exit 0; }
 [ -f "$MODDIR/disable" ] && { log "module disabled: nothing to do"; exit 0; }
+if [ "$UNCONDITIONAL_AUDIOSERVER_RESTART" = 1 ]; then
+  # The stale check below is unnecessary when only audioserver reads the overlay files.
+  while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 1; done
+  log "unconditional audioserver restart after boot_completed"
+  setprop ctl.restart audioserver
+  exit 0
+fi
 WAIT=${WAIT_S:-90}
 
 # overlay visible = live files have the same content as the module copies (any mount module)

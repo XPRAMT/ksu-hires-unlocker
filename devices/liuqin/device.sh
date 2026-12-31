@@ -46,6 +46,9 @@ STANDBY_MS=500      # ro.audio.flinger_standbytime_ms applied at boot
 # service.sh soft-reboot reload: the legacy XML and the patched files are all used by audioserver, the
 # HIDL HAL (vendor.audio-hal) has nothing patched, so only audioserver is checked and restarted.
 RELOAD_HAL_SVC=
+# The stale-inode check can miss a boot where audioserver started before the overlay was mounted,
+# so this device restarts audioserver unconditionally once boot is complete instead.
+UNCONDITIONAL_AUDIOSERVER_RESTART=1
 
 # gen_xml <stock xml> <out xml>: legacy audio_policy_configuration.xml (version 7.0). One DEEP_BUFFER
 # mix port per sample rate, used by the Bluetooth A2DP sinks (44.1/48/88.2/96 kHz) and by the wired
